@@ -51,6 +51,7 @@ void    vm_mem_reset(VM *vm);
 
 void vm_mem_write(VM *vm, uint16_t addr, uint8_t val);
 bool vm_mem_read(VM *vm, uint16_t addr, uint8_t *out);
+bool vm_fetch8(VM *vm, uint8_t *out);
 
 void vm_load_program(VM *vm, const uint8_t *program, size_t size);
 void vm_step(VM *vm);
@@ -97,7 +98,7 @@ void vm_load_program(VM *vm, const uint8_t *program, size_t size) {
   vm->halted	= false;
 }
 
-static bool vm_fetch8(VM *vm, uint8_t *out) {
+bool vm_fetch8(VM *vm, uint8_t *out) {
   if (!vm_mem_read(vm, vm->pc, out)) {
     vm->halted = true;
     return false;

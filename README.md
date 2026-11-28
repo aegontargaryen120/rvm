@@ -1,6 +1,11 @@
 # RVM: Register-Based Virtual Machine
 
-A Register Based Virtual Machine Written In C.
+RVM stands for `register-based-virtual-machine`. It's features are:
+- [x] Fully Working VM (**TODO:** For now, limited instruction set. Expand later)
+- [x] Disassembler
+- [ ] Assembler
+- [ ] Top-level programming language
+- [ ] Compiler optimisations
 
 ## Quick Start
 
@@ -15,6 +20,7 @@ $ ./build.zsh
 
 ```console
 $ ./build.zsh
+[... output]
 ```
 
 ### Base Linux

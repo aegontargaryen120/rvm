@@ -1,5 +1,8 @@
 #define RVM_IMPLEMENTATION
+#define RDISASM_IMPLEMENTATION
+
 #include "rvm.h"
+#include "rdisasm.h"
 
 int main(void) {
   VM *vm = vm_create();
@@ -37,6 +40,10 @@ int main(void) {
 
   vm_run(vm);
 
+  printf("\n-------------------------------------\n");
+  vm_disassemble(program, (sizeof(program) / sizeof(program[0])), stdout);
+  printf("-------------------------------------\n\n");
+  
   printf("R0 = %u\n", (unsigned)vm->reg[R0]);
   printf("R1 = %u\n", (unsigned)vm->reg[R1]);
   printf("PC = %u\n", (unsigned)vm->pc);
